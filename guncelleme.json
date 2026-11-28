@@ -2,5 +2,5 @@
     "surum":  "4.16.4",
     "notlar":  "v4.16.4 - Ayrintili liste icin: Ayarlar \u003e Surum Notlari\r\n\r\n- Stok ekranlari yeniden tasarlandi; YENI: Toplu Alis (F8),\r\n  satin alma siparisi, toplu fiyat, beden / renk tablosu\r\n- YENI: Satis raporlari (kar / zarar, en cok satan, hareketsiz stok)\r\n- YENI: Vade takibi ve cek / senet portfoyu; cari secici yenilendi\r\n- Teklif, banka, virman ve stok sayimi pencereleri yenilendi;\r\n  bankadan bankaya virman, barkodla sayim\r\n- Ana ekranda \"Bugun Yapilacaklar\" listesi\r\n- DUZELTME: stok cikisinda pesin satis cariyi alacakli gostermez",
     "indirmeUrl":  "https://github.com/ByHabit/TYP/releases/download/v4.16.4/TYP_v4.16.4.zip",
-    "sha256":  "9173bfa8783e8adec918534cec5af64b49bb9260821e3a2ba80fe9f6f907f88c"
+    "sha256":  "72cd4a08c672df8e6b96e01d90ce8b2898dc623cd7959fbfd960d5bc58f1f502"
 }
