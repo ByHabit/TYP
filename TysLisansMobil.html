@@ -199,6 +199,20 @@ textarea.in.msg{font-family:inherit;font-size:.95rem;min-height:230px}
 .sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 8px}
 .sum div{background:var(--field);border-radius:10px;padding:8px 10px;font-size:.78rem;color:var(--ink2)}
 .sum b{display:block;font-size:1.25rem;color:var(--ink)}
+.sum.s4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:440px){.sum.s4{grid-template-columns:repeat(2,1fr)}}
+.svr{display:grid;grid-template-columns:minmax(64px,auto) 1fr auto;gap:6px 10px;align-items:center;font-size:.88rem;margin:4px 0 2px}
+.svr .bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.svr .bar i{display:block;height:100%;background:var(--brand);border-radius:5px}
+.svr .eski i{background:var(--ink3)}
+.grafik{display:flex;align-items:flex-end;gap:2px;height:120px;padding:6px 0 0;border-bottom:1px solid var(--line)}
+.grafik .g{flex:1;height:100%;display:flex;align-items:flex-end;position:relative;min-width:3px}
+.grafik .g .a{position:absolute;left:0;right:0;bottom:0;background:var(--line);border-radius:2px 2px 0 0}
+.grafik .g .k{position:absolute;left:22%;right:22%;bottom:0;background:var(--brand);border-radius:2px 2px 0 0}
+.grafik .g.bugun .a{background:var(--warnbg);outline:1px solid var(--warntxt)}
+.eksen{display:flex;justify-content:space-between;font-size:.74rem;color:var(--ink3);margin-top:3px}
+.lejant{display:flex;gap:14px;font-size:.78rem;color:var(--ink2);margin-top:6px}
+.lejant i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);z-index:60;
   background:#14263a;color:#fff;padding:11px 16px;border-radius:12px;max-width:min(92vw,520px);opacity:0;pointer-events:none;
   transition:opacity .2s,transform .2s;display:flex;gap:12px;align-items:center;font-size:.92rem;box-shadow:0 6px 20px rgba(0,0,0,.3)}
@@ -360,13 +374,13 @@ function telNorm(t) {          // WhatsApp için ulusal numara
 /* ============================ /ÇEKİRDEK ============================= */
 
 /* ============================ DURUM VE AYAR ========================= */
-const YAPI = '2026-11-23.1';     // menüde görünür; telefondaki sayfanın güncel olup olmadığını anlamak için
+const YAPI = '2026-12-02.1';     // menüde görünür; telefondaki sayfanın güncel olup olmadığını anlamak için
 const LS = { cfg: 'tys.cfg', taslak: 'tys.taslak', defter: 'tys.defterYerel', gecmis: 'tys.gecmis', etiket: 'tys.etiketYerel', payLink: 'tys.paylasLink' };
 const CFG0 = { owner: '', repo: '', branch: 'main', path: 'abonelikler_x7k2p9.json', token: '', salt: '', mod: '',
   dOwner: '', dRepo: '', dBranch: 'main', dPath: 'musteri_defteri.json', usageUrl: '', usageKey: '',
   kurulumUrl: 'https://github.com/ByHabit/TYP/releases/latest/download/TYS_Kurulum.exe', imza: 'I TECH IN' };
 let cfg = { ...CFG0 };
-const S = { cd: {}, etiket: {}, list: [], keys: {}, baseSha: null, defterSha: null, defterMod: '', ops: [], dirty: false, usage: {},
+const S = { mobil: null, mobilHata: '', cd: {}, etiket: {}, list: [], keys: {}, baseSha: null, defterSha: null, defterMod: '', ops: [], dirty: false, usage: {},
   filt: 'hepsi', sort: 'sure', q: '', yuk: 'bos', hata: '', demo: false, tuzUyari: '' };
 const X = {};     // açık sayfanın geçici durumu
 let uid = 0;
@@ -598,7 +612,8 @@ async function kullanimCek(sessiz) {
     const res = await fetch(u, { cache: 'no-store' }); const t = await res.text();
     if (t.trim().startsWith('<')) throw new Error('Sunucu JSON yerine HTML döndürdü. Apps Script dağıtımında "Erişimi olan: Herkes" seçili olmalı.');
     const j = JSON.parse(t); if (!j.ok) throw new Error('Sunucu isteği reddetti: ' + (j.hata || 'bilinmeyen sebep'));
-    S.usage = {}; (j.kayitlar || []).forEach(r => { if (r.hwid) S.usage[String(r.hwid).toUpperCase()] = r; });
+    // TYS Mobil'in anonim kurulum numaraları (M-xxxxxxxxxxxx) cihaz değildir: lisans/kurulum ekranlarına alınmaz
+    S.usage = {}; (j.kayitlar || []).forEach(r => { if (r.hwid && !mobilKimlikMi(r.hwid) && String(r.urun || '') !== 'TYS_MOBIL') S.usage[String(r.hwid).toUpperCase()] = r; });
     await cevrimdisiCek();
     render(); if (!sessiz) toast('Kullanım verisi güncellendi (' + Object.keys(S.usage).length + ' cihaz)');
   } catch (e) { if (!sessiz) toast('Kullanım verisi alınamadı: ' + e.message, { bad: 1 }); }
@@ -1184,6 +1199,97 @@ function kulCsv() {
   navigator.clipboard.writeText(satir.join('\n')).then(() => toast('CSV panoya kopyalandı.'), () => toast('Kopyalanamadı.', { bad: 1 }));
 }
 
+/* ============================ TYS MOBİL İSTATİSTİĞİ ================= */
+// Anonim: yalnızca rastgele kurulum numarası, sürüm ve açılış zamanı. Müşteri defteri ve lisans kayıtlarıyla HİÇBİR yerde eşleştirilmez.
+const mobilKimlikMi = h => /^M-[0-9A-F]{12}$/i.test(String(h == null ? '' : h).trim());
+function surumKarsilastir(a, b) {          // büyük sürüm önce: 0.10.0 > 0.9.9
+  const pa = String(a).split(/[.\-]/), pb = String(b).split(/[.\-]/);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    const x = pa[i] || '', y = pb[i] || '', nx = /^\d+$/.test(x), ny = /^\d+$/.test(y);
+    const c = nx && ny ? (+y) - (+x) : nx ? -1 : ny ? 1 : y.localeCompare(x);
+    if (c) return c;
+  }
+  return 0;
+}
+function mobilOzet(veri, bugun) {
+  bugun = bugun || bugunTarih();
+  const liste = (veri && veri.kurulumlar || []).filter(k => mobilKimlikMi(k.kurulum)).map(k => {
+    const sonT = tarihCoz(k.son), ilkT = tarihCoz(k.ilk);
+    return { kurulum: UP(k.kurulum).trim(), ilk: k.ilk || '', son: k.son || '', ilkT, sonT, acilis: Math.max(0, parseInt(k.acilis, 10) || 0), surum: String(k.surum || ''),
+      gun: sonT ? gunFarki(sonT, bugun) : Infinity };
+  }).sort((a, b) => String(b.son).localeCompare(String(a.son)));
+  const say = {}; liste.forEach(k => { const v = k.surum || '(bilinmiyor)'; say[v] = (say[v] || 0) + 1; });
+  const surumler = Object.keys(say).map(v => ({ surum: v, adet: say[v] }))
+    .sort((a, b) => (a.surum === '(bilinmiyor)') - (b.surum === '(bilinmiyor)') || surumKarsilastir(a.surum, b.surum));
+  const gunluk = (veri && veri.gunluk || []).map(g => ({ gun: String(g.gun || ''), acilis: Math.max(0, +g.acilis || 0), aktif: Math.max(0, +g.aktif || 0) }));
+  return {
+    toplam: liste.length,
+    aktif7: liste.filter(k => k.gun >= 0 && k.gun <= 6).length,      // son 7 takvim günü (bugün dahil)
+    aktif30: liste.filter(k => k.gun >= 0 && k.gun <= 29).length,
+    bugun: liste.filter(k => k.gun === 0).length,
+    enYeni: surumler.length && surumler[0].surum !== '(bilinmiyor)' ? surumler[0].surum : '',
+    surumler, gunluk, liste
+  };
+}
+async function mobilCek(sessiz) {
+  if (S.demo) { S.mobil = mobilDemo(); S.mobilHata = ''; return true; }
+  if (!cfg.usageUrl) { S.mobilHata = 'Ayarlar\'da Apps Script adresi tanımlı değil.'; return false; }
+  try {
+    const u = cfg.usageUrl + (cfg.usageUrl.includes('?') ? '&' : '?') + 'rapor=mobil&k=' + encodeURIComponent(cfg.usageKey);
+    const res = await fetch(u, { cache: 'no-store' }); const t = await res.text();
+    if (t.trim().startsWith('<')) throw new Error('Sunucu JSON yerine HTML döndürdü. Apps Script dağıtımında "Erişimi olan: Herkes" seçili olmalı.');
+    const j = JSON.parse(t);
+    const kurulmamis = 'Sunucuda TYS Mobil bölümü yok. Apps Script\'e TysMobil.gs eklenip "Yeni sürüm" olarak dağıtılmalı.';
+    if (!j.ok) throw new Error(j.hata === 'anahtar' ? 'Erişim anahtarı yanlış.' : j.hata === 'hwid yok' ? kurulmamis : 'Sunucu isteği reddetti: ' + (j.hata || 'bilinmeyen sebep'));
+    if (!Array.isArray(j.kurulumlar)) throw new Error(kurulmamis);
+    S.mobil = j; S.mobilHata = ''; return true;
+  } catch (e) { S.mobilHata = e.message; if (!sessiz) toast('TYS Mobil verisi alınamadı: ' + e.message, { bad: 1 }); return false; }
+}
+function mobilDemo() {
+  const b = bugunTarih(), gun = n => fmtIso(gunEkle(b, -n)), kurulumlar = [], gunluk = [];
+  const sv = ['0.2.4', '0.2.4', '0.2.4', '0.2.3', '0.2.3', '0.1.9', '0.2.4', '0.2.2'];
+  [0, 0, 1, 3, 6, 12, 25, 48].forEach((g, i) => kurulumlar.push({ kurulum: 'M-' + (0xA10000000000 + i * 0x1111111).toString(16).toUpperCase().slice(0, 12), ilk: gun(g + 20 + i * 3) + ' 10:0' + i + ':00', son: gun(g) + ' 1' + i + ':2' + i + ':00', acilis: 40 - i * 4, surum: sv[i], os: 'Android' }));
+  for (let g = 29; g >= 0; g--) { const a = Math.round(3 + 4 * Math.abs(Math.sin(g / 3)) + (g % 7 === 2 ? 0 : 2)); gunluk.push({ gun: gun(g), acilis: a, aktif: Math.max(1, Math.round(a * .6)) }); }
+  return { ok: true, saat: gun(0) + ' 12:00:00', kurulumlar: kurulumlar.sort((x, y) => y.son.localeCompare(x.son)), gunluk };
+}
+function mobilGrafik(gunluk) {
+  if (!gunluk.length) return '<p class="hint">Grafik için açılış verisi yok.</p>';
+  const ust = Math.max(1, ...gunluk.map(g => g.acilis)), bugunIso = fmtIso(bugunTarih());
+  const top = gunluk.reduce((t, g) => t + g.acilis, 0);
+  const fT = iso => { const t = tarihCoz(iso); return t ? pad(t.getDate()) + '.' + pad(t.getMonth() + 1) : iso; };
+  return '<div class="grafik" role="img" aria-label="Son ' + gunluk.length + ' günde toplam ' + top + ' açılış; en yoğun gün ' + ust + ' açılış">' +
+    gunluk.map(g => '<div class="g' + (g.gun === bugunIso ? ' bugun' : '') + '" title="' + esc(fT(g.gun) + ': ' + g.acilis + ' açılış, ' + g.aktif + ' kurulum') + '">' +
+      '<span class="a" style="height:' + (g.acilis / ust * 100).toFixed(1) + '%"></span><span class="k" style="height:' + (g.aktif / ust * 100).toFixed(1) + '%"></span></div>').join('') + '</div>' +
+    '<div class="eksen"><span>' + esc(fT(gunluk[0].gun)) + '</span><span>en yoğun gün: ' + ust + ' açılış</span><span>' + esc(fT(gunluk[gunluk.length - 1].gun)) + '</span></div>' +
+    '<div class="lejant"><span><i style="background:var(--line)"></i>açılış</span><span><i style="background:var(--brand)"></i>aktif kurulum</span></div>';
+}
+function mobilSayfasi() {
+  const not = '<div class="note ok" style="margin-top:0">Anonim istatistik: kişisel veri içermez.</div>';
+  if (!S.mobil) {
+    openSheet(sayfa('TYS Mobil', not + (S.mobilHata ? '<div class="note bad">' + esc(S.mobilHata) + '</div>' : '<p>Veri henüz çekilmedi.</p>'),
+      '<button class="btn primary" data-act="mob-yenile">Verileri çek</button><button class="btn" data-act="kapat">Kapat</button>'));
+    return;
+  }
+  const o = mobilOzet(S.mobil), enCok = Math.max(1, ...o.surumler.map(v => v.adet));
+  let g = not;
+  g += '<div class="sum s4"><div><b class="num">' + o.toplam + '</b>toplam kurulum</div><div><b class="num">' + o.aktif7 + '</b>son 7 günde aktif</div>' +
+    '<div><b class="num">' + o.aktif30 + '</b>son 30 günde aktif</div><div><b class="num">' + o.bugun + '</b>bugün açan</div></div>';
+  g += '<div class="sec">Sürüm dağılımı</div>';
+  if (!o.surumler.length) g += '<p class="hint">Henüz kurulum yok.</p>';
+  else g += '<div class="svr">' + o.surumler.map(v => { const eski = o.enYeni && v.surum !== o.enYeni;
+    return '<span class="mono">' + esc(v.surum === '(bilinmiyor)' ? v.surum : 'v' + v.surum) + '</span><span class="bar' + (eski ? ' eski' : '') + '"><i style="width:' + (v.adet / enCok * 100).toFixed(1) + '%"></i></span>' +
+      '<span class="num">' + v.adet + (v.surum === o.enYeni ? ' · en yeni' : eski ? ' · geride' : '') + '</span>'; }).join('') + '</div>';
+  g += '<div class="sec">Günlük açılış ve aktif kurulum (son ' + (o.gunluk.length || 30) + ' gün)</div>' + mobilGrafik(o.gunluk);
+  g += '<div class="sec">Kurulumlar (' + o.toplam + ') · son görülmeye göre</div>';
+  if (!o.liste.length) g += '<p class="hint">TYS Mobil açıldıkça burada görünür.</p>';
+  else g += '<ul class="list">' + o.liste.slice(0, 300).map(k => { const m = kullanimMetni({ son: k.son });
+    return '<li><div><span class="mono" style="font-size:.84rem">' + esc(k.kurulum) + '</span><div class="sm">son: ' + esc(m ? m.metin : '-') + ' · ilk: ' + esc(k.ilkT ? fmtTr(k.ilkT) : '-') + '</div></div>' +
+      '<div style="text-align:right;flex:none"><b class="num">' + k.acilis + '</b> <span class="sm">açılış</span><div class="sm">' + esc(k.surum ? 'v' + k.surum : '-') + '</div></div></li>'; }).join('') + '</ul>' +
+    (o.liste.length > 300 ? '<p class="hint">İlk 300 kurulum gösteriliyor.</p>' : '');
+  g += '<p class="hint">Uygulama kaldırılıp yeniden kurulursa yeni bir kurulum numarası alır; toplam sayı gerçek kullanıcı sayısından biraz fazla olabilir.' + (S.mobil.saat ? ' Sunucu saati: ' + esc(S.mobil.saat) + '.' : '') + '</p>';
+  openSheet(sayfa('TYS Mobil', g, '<button class="btn" data-act="mob-yenile">Yenile</button><button class="btn" data-act="kapat">Kapat</button>'));
+}
+
 /* ============================ YAYIN SAYFASI ========================= */
 function yayinSayfasi() {
   if (!S.dirty) { closeSheet(); return toast('Yayınlanacak değişiklik yok.'); }
@@ -1306,6 +1412,7 @@ function menuSayfasi() {
     m('yenile', 'Yeniden yükle', S.dirty ? 'Bekleyen değişiklikler silinir' : 'GitHub\'daki son hali getirir') +
     ((cfg.usageUrl || S.demo) ? m('kul-ac', 'Kurulumlar ve eşleştirme', 'Eşleşmemiş cihazlar, deneme ve lisanssız kullanım') : '') +
     (cfg.usageUrl ? m('kullanim', 'Kullanım verisini yenile', 'Son görülme ve sürüm bilgisi') : '') +
+    ((cfg.usageUrl || S.demo) ? m('mob-ac', 'TYS Mobil istatistiği', 'Anonim kurulum, sürüm ve açılış sayıları') : '') +
     m('denetle', 'Tutarlılık denetimi', 'Tekrarlı cihaz, bozuk tarih, eksik özet') +
     m('gecmis', 'İşlem geçmişi', 'Bu telefondan yayınlanan işlemler') +
     m('ayarlar', 'Ayarlar') +
@@ -1338,6 +1445,7 @@ function gecmisSayfasi() {
 
 /* ============================ DEMO ================================== */
 function demoYukle() {
+  S.mobil = null; S.mobilHata = '';
   S.demo = true; S.yuk = 'tamam'; S.ops = []; S.dirty = false; S.hata = ''; S.keys = {}; S.cd = {}; S.etiket = { 'DEMO-AAAA-0001': 'Kasa bilgisayarı', 'DEMO-BBBB-0002': 'Ali Bey' }; S.defterMod = ''; S.tuzUyari = '';
   const b = bugunTarih(), tuz = 'DEMO-TUZ';
   const ornek = [['Örnek Market Ltd.', 400, '0 532 000 00 01', ['DEMO-AAAA-0001']], ['Deniz Kırtasiye', 55, '0 533 000 00 02', ['DEMO-BBBB-0002', 'DEMO-BBBB-0003']], ['Mavi Optik', 21, '', ['DEMO-CCCC-0004']],
@@ -1389,13 +1497,15 @@ const ACTS = {
   yenile: () => { const git = () => { S.ops = []; S.dirty = false; ls.del(LS.taslak); closeSheet(); if (S.demo) demoYukle(); else yukle(); }; if (S.dirty) onayla({ baslik: 'Taslak silinsin mi?', evet: 'Sil ve yeniden yükle', tehlike: true, metin: S.ops.length + ' yayınlanmamış değişiklik silinecek.' }, git, menuSayfasi); else git(); },
   kullanim: () => { closeSheet(); kullanimCek(false); },
   denetle: denetleSayfasi, gecmis: gecmisSayfasi,
+  'mob-ac': async () => { if (!S.mobil) { openSheet(sayfa('TYS Mobil', '<p>Veriler çekiliyor…</p>')); await mobilCek(true); } mobilSayfasi(); },
+  'mob-yenile': async () => { const b = document.querySelector('[data-act="mob-yenile"]'); if (b) { b.disabled = true; b.textContent = 'Çekiliyor…'; } await mobilCek(false); mobilSayfasi(); },
   'kul-ac': kullanimSayfasi, 'kul-filtre': t => { X.kul.f = t.dataset.v; kullanimSayfasi(); }, 'kul-csv': kulCsv,
   'kullanim-sonra': async () => { await kullanimCek(false); kullanimSayfasi(); },
   'kul-ata': t => ataSayfasi(t.dataset.id, t.dataset.h), 'kul-firma': t => firmaSecSayfasi(t.dataset.h),
   'kul-yeni': t => yeniSayfasi({ cihaz: t.dataset.h, etiket: etiketOf(t.dataset.h) }),
   'ata-toggle': t => { t.checked ? X.ata.sec.add(t.dataset.h) : X.ata.sec.delete(t.dataset.h); ataGuncelle(); },
   'ata-uygula': () => ataUygula(false), 'ata-uygula-yayin': () => ataUygula(true),
-  demo: () => { closeSheet(); demoYukle(); }, 'demo-cik': () => { closeSheet(); S.demo = false; S.list = []; S.usage = {}; S.etiket = {}; S.yuk = 'bos'; S.ops = []; S.dirty = false; if (cfgOk()) { if (!taslakYukle()) yukle(); else render(); } else render(); },
+  demo: () => { closeSheet(); demoYukle(); }, 'demo-cik': () => { closeSheet(); S.demo = false; S.mobil = null; S.list = []; S.usage = {}; S.etiket = {}; S.yuk = 'bos'; S.ops = []; S.dirty = false; if (cfgOk()) { if (!taslakYukle()) yukle(); else render(); } else render(); },
   'ayar-kaydet': ayarKaydet, 'ayar-dene': ayarDene,
   'yedek-indir': yedekIndir, 'yedek-paylas': yedekPaylas, 'yedek-sayfa': yedekYuklemeSayfasi, 'yedek-yukle': yedekYukle,
   'onay-evet': () => X.onay.evet(), 'onay-geri': () => (X.onay.geri ? X.onay.geri() : closeSheet()),
@@ -1421,7 +1531,7 @@ async function baslat() {
   if (cfgOk()) { if (taslakYukle()) { render(); toast('Yayınlanmamış değişiklikleriniz telefonda duruyor.', { sure: 5000 }); kullanimCek(true); } else await yukle(); }
   else render();
 }
-window.TYS = { sha256hex, hashAnahtar, yeniAnahtar, cihazAyir, ayEkle, gunEkle, gunFarki, tarihCoz, durumHesapla, yayinKaydi, kullanimMetni, telNorm, norm, fmtIso, fmtTr, jsonTolerans, S, X, ACTS, get cfg() { return cfg; }, set cfg(v) { cfg = v; }, baslat, yukle, render, demoYukle, manifestMetni, defterMetni, yedekUret, yedekCoz, paylasMesaji, etiketMetni };
+window.TYS = { sha256hex, hashAnahtar, yeniAnahtar, cihazAyir, ayEkle, gunEkle, gunFarki, tarihCoz, durumHesapla, yayinKaydi, kullanimMetni, telNorm, norm, fmtIso, fmtTr, jsonTolerans, S, X, ACTS, get cfg() { return cfg; }, set cfg(v) { cfg = v; }, baslat, yukle, render, demoYukle, manifestMetni, defterMetni, yedekUret, yedekCoz, paylasMesaji, etiketMetni, mobilOzet, mobilKimlikMi, surumKarsilastir, mobilCek, mobilSayfasi };
 baslat();
 </script>
 </body>
