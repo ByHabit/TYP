@@ -258,7 +258,10 @@
       "durum": "aktif",
       "anahtarHash": "17F5FFAA738F19CF164853787019BBDEE83B72412B7BE7A25069B84A5ED05F3D",
       "telefon": "",
-      "not": ""
+      "not": "",
+      "cihazlar": [
+        "607F6920"
+      ]
     }
   ]
 }
