@@ -1,6 +1,6 @@
 {
     "surum":  "4.17.0",
-    "notlar":  "v4.17.0 - Ayrintili liste icin: Ayarlar \u003e Surum Notlari\r\n\r\n- YENI: TYS Mobil (telefon) eslesmesine otomatik hazirlik:\r\n  ana bilgisayar kendini sinar, sorun varsa nedeni ve\r\n  tek tikla cozum dugmesi gosterir\r\n- Guncellemeden sonra bir kez \"Mobil eslesme kodunuz\" penceresi\r\n- Ayarlar \u003e Veritabani \u0026 Esitleme: \"Mobil eslesmeye hazir\" durumu,\r\n  kod, adres, port ve surum; kopyalama dugmesi\r\n- Hakkinda penceresi yenilendi: TYS Mobil (Android) indirme\r\n  QR kodu ve baglantisi\r\n- Guncelleme sirasinda esitleme hizmeti dogrulanir;\r\n  hata olursa acikca bildirilir",
+    "notlar":  "v4.17.0 - Ayrintili liste icin: Ayarlar \u003e Surum Notlari\r\n\r\n- YENI: TYS Mobil (telefon) eslesmesine otomatik hazirlik:\r\n  ana bilgisayar kendini sinar, sorun varsa nedeni ve\r\n  tek tikla cozum dugmesi gosterir\r\n- Guncellemeden sonra bir kez \"Mobil eslesme kodunuz\" penceresi\r\n- Ayarlar \u003e Veritabani \u0026 Esitleme: \"Mobil eslesmeye hazir\" durumu,\r\n  kod, adres, port ve surum; kopyalama dugmesi\r\n- YENI: Telefonu QR ile eslestirme ve \"Bagli cihazlar\" listesi\r\n  (telefonun baglantisi tek tek kesilebilir)\r\n- Hakkinda yenilendi: TYS Mobil indirme QR kodu\r\n- Guncelleme sirasinda esitleme hizmeti dogrulanir;\r\n  hata olursa acikca bildirilir",
     "indirmeUrl":  "https://github.com/ByHabit/TYP/releases/download/v4.17.0/TYP_v4.17.0.zip",
-    "sha256":  "78fc7194c831bea10ec48eb91dda92b933d4f4fe85392ee900e30767cdd9390e"
+    "sha256":  "7d70581a6af5a3cffb4f965fe19855a03bac512625cb14f027ff9e6d4384f5f5"
 }
