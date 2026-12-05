@@ -1,6 +1,6 @@
 {
-    "surum":  "4.17.0",
-    "notlar":  "v4.17.0 - Ayrintili liste icin: Ayarlar \u003e Surum Notlari\r\n\r\n- YENI: TYS Mobil (telefon) eslesmesine otomatik hazirlik:\r\n  ana bilgisayar kendini sinar, sorun varsa nedeni ve\r\n  tek tikla cozum dugmesi gosterir\r\n- Guncellemeden sonra bir kez \"Mobil eslesme kodunuz\" penceresi\r\n- Ayarlar \u003e Veritabani \u0026 Esitleme: \"Mobil eslesmeye hazir\" durumu,\r\n  kod, adres, port ve surum; kopyalama dugmesi\r\n- YENI: Telefonu QR ile eslestirme ve \"Bagli cihazlar\" listesi\r\n  (telefonun baglantisi tek tek kesilebilir)\r\n- Hakkinda yenilendi: TYS Mobil indirme QR kodu\r\n- Guncelleme sirasinda esitleme hizmeti dogrulanir;\r\n  hata olursa acikca bildirilir",
-    "indirmeUrl":  "https://github.com/ByHabit/TYP/releases/download/v4.17.0/TYP_v4.17.0.zip",
-    "sha256":  "7d70581a6af5a3cffb4f965fe19855a03bac512625cb14f027ff9e6d4384f5f5"
+    "surum":  "4.17.1",
+    "notlar":  "v4.17.1 - Ayrintili liste icin: Ayarlar \u003e Surum Notlari\r\n\r\n- YENI: Google Drive ile esitleme (sadece Google hesabiyla\r\n  oturum acmak yeterli, klasor yolu gerekmez)\r\n- Yeni hedefte kayitlar kendiliginden tam veri olarak gider;\r\n  baska bilgisayarlarin verisi varsa Birlestir / Yalnizca al sorulur\r\n- YENI: Esitleme alanini sifirla (temiz baslangic)\r\n- Ana ekranda yeni esitleme alani: rol rozeti ve\r\n  veri akisi cubugu; Tam veri gonder menude\r\n- Duzeltmeler: ulasilamayan ana bilgisayarda cift bekleme,\r\n  Google donus sayfasi",
+    "indirmeUrl":  "https://github.com/ByHabit/TYP/releases/download/v4.17.1/TYP_v4.17.1.zip",
+    "sha256":  "d9944e08a4d5d30e9306009656a214f0419a76200318aca0527aa556f0aa9923"
 }
