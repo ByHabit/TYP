@@ -1,6 +1,6 @@
 {
-    "surum":  "4.17.1",
-    "notlar":  "v4.17.1 - Ayrintili liste icin: Ayarlar \u003e Surum Notlari\r\n\r\n- YENI: Google Drive ile esitleme (sadece Google hesabiyla\r\n  oturum acmak yeterli, klasor yolu gerekmez)\r\n- Yeni hedefte kayitlar kendiliginden tam veri olarak gider;\r\n  baska bilgisayarlarin verisi varsa Birlestir / Yalnizca al sorulur\r\n- YENI: Esitleme alanini sifirla (temiz baslangic)\r\n- Ana ekranda yeni esitleme alani: rol rozeti ve\r\n  veri akisi cubugu; Tam veri gonder menude\r\n- Duzeltmeler: ulasilamayan ana bilgisayarda cift bekleme,\r\n  Google donus sayfasi",
-    "indirmeUrl":  "https://github.com/ByHabit/TYP/releases/download/v4.17.1/TYP_v4.17.1.zip",
-    "sha256":  "f2c324d79c36ee95c6868432dad45989416aa4241fed2582fc06dccddbae95fd"
+    "surum":  "4.17.2",
+    "notlar":  "v4.17.2 - Ayrintili liste icin: Ayarlar \u003e Surum Notlari\r\n\r\n- Duzeltme: esitleme gonderilirken yapilan silme / degisiklik\r\n  diger cihazlara gitmeyebiliyordu (or. bilgisayarda silinen\r\n  cari hareketi telefonda kaliyordu)\r\n- YENI: uzun sure kapali kalan bilgisayar donunce eksik\r\n  kayitlari diger bilgisayarlardan kendiliginden tamamlar",
+    "indirmeUrl":  "https://github.com/ByHabit/TYP/releases/download/v4.17.2/TYP_v4.17.2.zip",
+    "sha256":  "665f019dda8002ccaba80566cda2ee5d03c3e32b74b5349a29c3047ffa5bc9a6"
 }
