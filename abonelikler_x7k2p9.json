@@ -262,6 +262,18 @@
       "cihazlar": [
         "607F6920"
       ]
+    },
+    {
+      "musteri": "DEKOFİT",
+      "baslangic": "2026-12-11",
+      "bitis": "2027-12-11",
+      "durum": "aktif",
+      "anahtarHash": "6E4D7332FCC2B3491E0DE18DBEA16B1C8337CFDBB87AB4BF28586CD616D934E8",
+      "telefon": "",
+      "not": "Aşkın bey",
+      "cihazlar": [
+        "5201E750"
+      ]
     }
   ]
 }
