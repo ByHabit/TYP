@@ -2,5 +2,5 @@
     "surum":  "4.17.2",
     "notlar":  "v4.17.2 - Ayrintili liste icin: Ayarlar \u003e Surum Notlari\r\n\r\n- Duzeltme: esitleme gonderilirken yapilan silme / degisiklik\r\n  diger cihazlara gitmeyebiliyordu (or. bilgisayarda silinen\r\n  cari hareketi telefonda kaliyordu)\r\n- YENI: uzun sure kapali kalan bilgisayar donunce eksik\r\n  kayitlari diger bilgisayarlardan kendiliginden tamamlar",
     "indirmeUrl":  "https://github.com/ByHabit/TYP/releases/download/v4.17.2/TYP_v4.17.2.zip",
-    "sha256":  "f3c5e8927305daaaa95b988bf3b2ea32fa86936fba2bfd2078e66b02fdd6c7d7"
+    "sha256":  "c978940212a43823c9c3d74aa12510eb3a9033818be82df70e363ee8e34c87f8"
 }
