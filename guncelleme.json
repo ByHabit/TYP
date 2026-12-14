@@ -1,6 +1,6 @@
 {
-    "surum":  "4.17.2",
-    "notlar":  "v4.17.2 - Ayrintili liste icin: Ayarlar \u003e Surum Notlari\r\n\r\n- Duzeltme: esitleme gonderilirken yapilan silme / degisiklik\r\n  diger cihazlara gitmeyebiliyordu (or. bilgisayarda silinen\r\n  cari hareketi telefonda kaliyordu)\r\n- YENI: uzun sure kapali kalan bilgisayar donunce eksik\r\n  kayitlari diger bilgisayarlardan kendiliginden tamamlar",
-    "indirmeUrl":  "https://github.com/ByHabit/TYP/releases/download/v4.17.2/TYP_v4.17.2.zip",
-    "sha256":  "15ef37134603ee069936cc480bc429b0183374830f482ab0ef6b0f340aca987d"
+    "surum":  "4.18.0",
+    "notlar":  "v4.18.0 - Ayrintili liste icin: Ayarlar \u003e Surum Notlari\r\n\r\n- TEKNIK SERVIS: Servis Defteri ve Servis Takip penceresi (cift\r\n  tik): not basina fiyat ve musteri onayi; durum, odeme, belge ve\r\n  WhatsApp bildirimi tek ekranda; yeni islem gecmisi\r\n- ESITLEME: depo, personel ve servis baglari karsi bilgisayarda\r\n  dogru kayda baglanir (TUM bilgisayarlari birlikte guncelleyin)\r\n- KURULUM: kurulu surum algilanir (Guncelle / Onar / Kaldir),\r\n  Bulut (Google Drive) rolu, islemden once otomatik yedek\r\n- Program kapaninca arka planda acik kalma sorunu giderildi",
+    "indirmeUrl":  "https://github.com/ByHabit/TYP/releases/download/v4.18.0/TYP_v4.18.0.zip",
+    "sha256":  "314cfe7caf4dba99918224938c5f4061bb319ccb1e7dde5ea41db2ec0290f1b0"
 }
