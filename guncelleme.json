@@ -2,5 +2,5 @@
     "surum":  "4.18.0",
     "notlar":  "v4.18.0 - Ayrintili liste icin: Ayarlar \u003e Surum Notlari\r\n\r\n- TEKNIK SERVIS: Servis Defteri ve Servis Takip penceresi (cift\r\n  tik): not basina fiyat ve musteri onayi; durum, odeme, belge ve\r\n  WhatsApp bildirimi tek ekranda; yeni islem gecmisi\r\n- ESITLEME: depo, personel ve servis baglari karsi bilgisayarda\r\n  dogru kayda baglanir (TUM bilgisayarlari birlikte guncelleyin)\r\n- KURULUM: kurulu surum algilanir (Guncelle / Onar / Kaldir),\r\n  Bulut (Google Drive) rolu, islemden once otomatik yedek\r\n- Program kapaninca arka planda acik kalma sorunu giderildi",
     "indirmeUrl":  "https://github.com/ByHabit/TYP/releases/download/v4.18.0/TYP_v4.18.0.zip",
-    "sha256":  "592a2e45ffa21ec1913137b7d4ad73bd9cf50bf6f92ceb3c466858f7f7e7cfab"
+    "sha256":  "b9b277990b47c82baf0409ec3f131adf841db5ef153b806c08fc3bef18349fd1"
 }
